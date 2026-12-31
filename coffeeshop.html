@@ -1,141 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Contact | Filmona Mesfin</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee Shop | Filmona Mesfin</title>
+  <meta name="description" content="A slatted timber counter faces a compact seating area. Open shelves divide the room while keeping the coffee bar visible from the tables.">
+  <link rel="icon" href="Image/Logo.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
 </head>
-
-</script>
-
 <body>
-    <!-- Navigation -->
-    <header>
-        <a href="index.html" class="logo-link">
-        <div class="hero-Logo">
-            <img src="Image/Logo.png" alt="Filmona Mesfin Logo">
-        </div>
-    </a>
-        
-        <nav>
-            <ul>
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="about.html" class="nav-link">About</a></li>
-                <li><a href="my_work.html" class="nav-link active">My Works</a></li>
-                <li><a href="contacts.html" class="nav-link">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-
-     <section class="Category-section">
-        <div class="Category-container">
-            <!-- Category Title -->
-            <h1 class="fixed-vertical-text">Coffee Shop</h1>
-        <div class="image-grid">
-            <!-- These will automatically flow: image1,3,5 in left column, image2,4,6 in right column -->
-    
-            <div class="grid-item">
-                <img src="Image/Interior/Coffee shop/Coffee_shop_1.jpg" alt="Image 1">
-            </div>
-            <div class="grid-item">
-                <img src="Image/Interior/Coffee shop/Coffee_shop_2.jpg" alt="Image 1">
-            </div>
-            <div class="grid-item">
-                <img src="Image/Interior/Coffee shop/Coffee_shop_3.jpg" alt="Image 1">
-            </div>
-            <div class="grid-item">
-                <img src="Image/Interior/Coffee shop/Coffee_shop_4.jpg" alt="Image 1">
-            </div>
-            
-    
-</div>
-    </section>
-
-<!-- Lightbox Modal HTML -->
-<div id="imageModal" class="modal">
-    <span class="close-modal">&times;</span>
-    <a class="modal-prev" id="modalPrev">&#10094;</a>
-    <a class="modal-next" id="modalNext">&#10095;</a>
-    <img class="modal-content" id="modalImage">
-    
+<header>
+  <a href="index.html" aria-label="Filmona Mesfin home"><img src="Image/Logo.png" alt="" width="40" height="40"></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="my_work.html" aria-current="page">My Work</a>
+    <a href="contacts.html">Contact</a>
+  </nav>
+</header>
+<main>
+<section class="intro">
+  <a class="label" href="interior_design.html">← Interior Design</a>
+  <h1>Coffee Shop</h1>
+  <p>A slatted timber counter faces a compact seating area. Open shelves divide the room while keeping the coffee bar visible from the tables.</p>
+</section>
+<div class="gallery">
+  <button type="button"><img src="media/Coffee_shop_1.webp" srcset="media/Coffee_shop_1-small.webp 720w, media/Coffee_shop_1.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Coffee counter with timber slats and pendant lights"></button>
+  <button type="button"><img src="media/Coffee_shop_2.webp" srcset="media/Coffee_shop_2-small.webp 720w, media/Coffee_shop_2.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Tables beside open shelving and a window"></button>
+  <button type="button"><img src="media/Coffee_shop_3.webp" srcset="media/Coffee_shop_3-small.webp 720w, media/Coffee_shop_3.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Dark feature wall behind the coffee bar" loading="lazy"></button>
+  <button type="button"><img src="media/Coffee_shop_4.webp" srcset="media/Coffee_shop_4-small.webp 720w, media/Coffee_shop_4.webp 1080w" sizes="(max-width: 700px) 95vw, 45vw" width="1080" height="1920" alt="Front detail of the counter and hanging lights" loading="lazy"></button>
 </div>
 
-<script>
-// Get the modal
-var modal = document.getElementById('imageModal');
-var modalImg = document.getElementById('modalImage');
-var modalCaption = document.getElementById('modalCaption');
-var closeBtn = document.querySelector('.close-modal');
-
-// Get all grid images
-var images = document.querySelectorAll('.grid-item img');
-var currentIndex = 0;
-
-// Store all image sources and alts
-var imageSources = [];
-var imageAlts = [];
-
-images.forEach(function(img, index) {
-    imageSources.push(img.src);
-    imageAlts.push(img.alt || 'Gallery Image');
-    
-    // Add click event to each image
-    img.onclick = function() {
-        currentIndex = index;
-        openModal(this.src, this.alt);
-    }
-});
-
-// Function to open modal
-function openModal(src, alt) {
-    modal.style.display = "block";
-    modalImg.src = src;
-    modalCaption.innerHTML = alt;
-}
-
-// Close modal when clicking X
-closeBtn.onclick = function() {
-    modal.style.display = "none";
-}
-
-// Close modal when clicking outside the image
-modal.onclick = function(event) {
-    if (event.target == modal) {
-        modal.style.display = "none";
-    }
-}
-
-// Previous button
-document.getElementById('modalPrev').onclick = function() {
-    currentIndex = (currentIndex - 1 + imageSources.length) % imageSources.length;
-    modalImg.src = imageSources[currentIndex];
-    modalCaption.innerHTML = imageAlts[currentIndex];
-}
-
-// Next button
-document.getElementById('modalNext').onclick = function() {
-    currentIndex = (currentIndex + 1) % imageSources.length;
-    modalImg.src = imageSources[currentIndex];
-    modalCaption.innerHTML = imageAlts[currentIndex];
-}
-
-// Keyboard navigation
-document.addEventListener('keydown', function(event) {
-    if (modal.style.display === "block") {
-        if (event.key === "Escape") {
-            modal.style.display = "none";
-        } else if (event.key === "ArrowLeft") {
-            document.getElementById('modalPrev').click();
-        } else if (event.key === "ArrowRight") {
-            document.getElementById('modalNext').click();
-        }
-    }
-});
-</script>
-
-
+<div class="next"><a class="text-link" href="office.html">Office →</a></div>
+<dialog aria-label="Project images">
+  <button class="close" aria-label="Close">×</button>
+  <img alt="">
+  <div><button class="prev" aria-label="Previous image">←</button>
+  <span aria-live="polite"></span>
+  <button class="forward" aria-label="Next image">→</button></div>
+</dialog>
+<script src="gallery.js"></script>
+</main>
+<footer>
+  <a class="text-link" href="contacts.html">Let’s work together ↗</a>
+  <a href="mailto:gideyfilmona@gmail.com">gideyfilmona@gmail.com</a>
+</footer>
 </body>
 </html>
