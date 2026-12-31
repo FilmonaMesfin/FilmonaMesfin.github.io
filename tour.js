@@ -7,12 +7,14 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let rotating = !reducedMotion.matches;
 let zoomed = false;
 let current = 0;
+const sceneNumber = document.querySelector('#sceneNumber');
+const maxHalfSpan = Math.tan(Math.PI / 3);
 
 // Use two absolute fields of view, independent of screen pixel density.
 // Cap horizontal coverage on wide displays and keep the same center on zoom.
 function limitView(params) {
   const aspect = params.width && params.height ? params.width / params.height : 1;
-  const halfSpan = Math.min(1, Math.tan(Math.PI / 3) / aspect);
+  const halfSpan = Math.min(1, maxHalfSpan / aspect);
   params.fov = 2 * Math.atan(halfSpan / (zoomed ? 1.5 : 1));
   params.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, params.pitch));
   return params;
@@ -35,10 +37,17 @@ const turn = Marzipano.autorotate({
   yawSpeed: 0.035, yawAccel: 0.035, targetPitch: null, targetFov: null
 });
 
-function updateRotation() {
+// Keep the visitor's pause choice separate from tab visibility.
+function syncMovement() {
+  const active = rotating && !document.hidden;
   engine.stopMovement();
-  engine.setIdleMovement(rotating ? 4500 : Infinity, rotating ? turn : null);
-  if (rotating) engine.startMovement(turn);
+  engine.setIdleMovement(active ? 4500 : Infinity, active ? turn : null);
+  if (active) engine.startMovement(turn);
+}
+document.addEventListener('visibilitychange', syncMovement);
+
+function updateRotation() {
+  syncMovement();
   rotation.textContent = rotating ? 'Ⅱ' : '▶';
   rotation.title = rotating ? 'Pause rotation' : 'Start rotation';
   rotation.setAttribute('aria-label', rotation.title);
@@ -57,7 +66,7 @@ function showScene(index) {
   setZoom(false);
   scenes[current].switchTo({ transitionDuration: reducedMotion.matches ? 0 : 350 });
   updateRotation();
-  document.querySelector('#sceneNumber').textContent =
+  sceneNumber.textContent =
     [current + 1, scenes.length].map(n => String(n).padStart(2, '0')).join(' / ');
 }
 

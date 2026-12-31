@@ -1,6 +1,9 @@
-const gallery = [...document.querySelectorAll('.gallery button')];
+const grid = document.querySelector('.gallery');
+const gallery = [...grid.querySelectorAll('button')];
 const viewer = document.querySelector('.viewer');
 const photo = viewer.querySelector('img');
+const position = viewer.querySelector('.position');
+const caption = viewer.querySelector('.caption');
 let current = 0;
 
 function show(index) {
@@ -8,9 +11,9 @@ function show(index) {
   const source = gallery[current].querySelector('img');
   photo.src = source.src;
   photo.alt = source.alt;
-  viewer.querySelector('.position').textContent =
+  position.textContent =
     [current + 1, gallery.length].map(n => String(n).padStart(2, '0')).join(' / ');
-  viewer.querySelector('.caption').textContent = source.alt;
+  caption.textContent = source.alt;
 }
 
 let start;
@@ -27,11 +30,11 @@ photo.addEventListener('touchend', event => {
   start = null;
 });
 
-gallery.forEach((button, index) => {
-  button.addEventListener('click', () => {
-    show(index);
-    viewer.showModal();
-  });
+grid.addEventListener('click', event => {
+  const index = gallery.indexOf(event.target.closest('button'));
+  if (index < 0) return;
+  show(index);
+  viewer.showModal();
 });
 viewer.querySelector('.close').onclick = () => viewer.close();
 viewer.querySelector('.prev').onclick = () => show(current - 1);
