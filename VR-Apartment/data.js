@@ -33,7 +33,7 @@ var APP_DATA = {
     },
     {
       "id": "1-scene08",
-      "name": "Breakfast Bar",
+      "name": "Dining Area",
       "levels": [
         {
           "tileSize": 256,
@@ -95,7 +95,7 @@ var APP_DATA = {
     },
     {
       "id": "3-scene10",
-      "name": "Dining Area",
+      "name": "Living Area",
       "levels": [
         {
           "tileSize": 256,
