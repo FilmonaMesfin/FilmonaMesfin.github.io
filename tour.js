@@ -14,7 +14,14 @@ const picker = document.querySelector('.room-picker');
 const panel = document.querySelector('#rooms');
 const list = document.querySelector('#roomList');
 const roomCount = document.querySelector('#roomCount');
+const progress = document.querySelector('#progress');
+const roomName = document.querySelector('#roomName');
+const roomNumber = document.querySelector('#roomNumber');
+const zoomLevel = document.querySelector('#zoomLevel');
+roomCount.textContent = APP_DATA.scenes.length + ' viewpoints';
+list.style.setProperty('--columns', APP_DATA.scenes.length === 4 ? 4 : 3);
 const choices = APP_DATA.scenes.map((scene, index) => {
+  progress.append(document.createElement('span'));
   const choice = document.createElement('button');
   const preview = new Image();
   preview.alt = '';
@@ -56,7 +63,12 @@ picker.addEventListener('keydown', event => {
     return;
   }
   const index = choices.indexOf(event.target);
-  const destinations = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: choices.length - 1 };
+  if (panel.hidden && !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+  const columns = getComputedStyle(list).gridTemplateColumns.split(' ').length;
+  const destinations = {
+    ArrowDown: index + columns, ArrowUp: index - columns,
+    ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: choices.length - 1
+  };
   if (!Object.hasOwn(destinations, event.key)) return;
   event.preventDefault();
   event.stopPropagation();
@@ -114,6 +126,7 @@ function setZoom(enabled) {
   scenes[current].view().setFov(Math.PI / 2);
   zoomIn.disabled = zoomed;
   zoomOut.disabled = !zoomed;
+  zoomLevel.textContent = zoomed ? '1.5×' : '1×';
 }
 
 function showScene(index) {
@@ -122,9 +135,12 @@ function showScene(index) {
   setZoom(false);
   scenes[current].switchTo({ transitionDuration: reducedMotion.matches ? 0 : 350 });
   updateRotation();
-  room.textContent = APP_DATA.scenes[current].name;
-  roomCount.textContent = (current + 1) + ' / ' + scenes.length;
-  choices.forEach((choice, i) => choice.setAttribute('aria-current', String(i === current)));
+  roomName.textContent = APP_DATA.scenes[current].name;
+  roomNumber.textContent = String(current + 1).padStart(2, '0');
+  choices.forEach((choice, i) => {
+    choice.setAttribute('aria-current', String(i === current));
+    progress.children[i].classList.toggle('active', i === current);
+  });
   previousRoom.disabled = current === 0;
   nextRoom.disabled = current === scenes.length - 1;
 }
