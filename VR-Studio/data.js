@@ -2,7 +2,7 @@ var APP_DATA = {
   "scenes": [
     {
       "id": "0-studio-view-a",
-      "name": "Studio View A",
+      "name": "Dining Nook",
       "levels": [
         {
           "tileSize": 256,
@@ -33,7 +33,7 @@ var APP_DATA = {
     },
     {
       "id": "1-studio-view-b",
-      "name": "Studio View B",
+      "name": "Living Area",
       "levels": [
         {
           "tileSize": 256,
@@ -64,7 +64,7 @@ var APP_DATA = {
     },
     {
       "id": "2-studio-view-c",
-      "name": "Studio View C",
+      "name": "Sleeping Area",
       "levels": [
         {
           "tileSize": 256,
@@ -95,7 +95,7 @@ var APP_DATA = {
     },
     {
       "id": "3-studio-view-d",
-      "name": "Studio View D",
+      "name": "Window Seating",
       "levels": [
         {
           "tileSize": 256,
@@ -126,7 +126,7 @@ var APP_DATA = {
     },
     {
       "id": "4-studio-view-e",
-      "name": "Studio View E",
+      "name": "Entryway",
       "levels": [
         {
           "tileSize": 256,
@@ -157,7 +157,7 @@ var APP_DATA = {
     },
     {
       "id": "5-studio-view-f",
-      "name": "Studio View F",
+      "name": "Kitchenette",
       "levels": [
         {
           "tileSize": 256,

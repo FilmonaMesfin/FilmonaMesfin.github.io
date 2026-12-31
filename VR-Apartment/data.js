@@ -2,7 +2,7 @@ var APP_DATA = {
   "scenes": [
     {
       "id": "0-scene07",
-      "name": "Scene07",
+      "name": "Kitchen",
       "levels": [
         {
           "tileSize": 256,
@@ -33,7 +33,7 @@ var APP_DATA = {
     },
     {
       "id": "1-scene08",
-      "name": "Scene08",
+      "name": "Breakfast Bar",
       "levels": [
         {
           "tileSize": 256,
@@ -64,7 +64,7 @@ var APP_DATA = {
     },
     {
       "id": "2-scene09",
-      "name": "Scene09",
+      "name": "Balcony",
       "levels": [
         {
           "tileSize": 256,
@@ -95,7 +95,7 @@ var APP_DATA = {
     },
     {
       "id": "3-scene10",
-      "name": "Scene10",
+      "name": "Dining Area",
       "levels": [
         {
           "tileSize": 256,

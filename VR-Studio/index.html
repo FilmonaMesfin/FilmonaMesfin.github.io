@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Studio Apartment 360° | Filmona Mesfin</title>
-  <link rel="stylesheet" href="../tour.css">
+  <link rel="stylesheet" href="../tour.css?v=rooms2">
   <script defer src="../VR-Apartment/vendor/marzipano.js"></script>
-  <script defer src="data.js"></script>
-  <script defer src="../tour.js"></script>
+  <script defer src="data.js?v=rooms2"></script>
+  <script defer src="../tour.js?v=rooms2"></script>
 </head>
 <body>
   <main id="pano" aria-label="Studio Apartment panorama"></main>
@@ -19,11 +19,21 @@
   <footer>
     <span class="hint"><span aria-hidden="true">↔</span> Drag to look around</span>
     <div class="controls">
-      <button id="scenePrev" aria-label="Previous viewpoint">←</button>
-      <span id="sceneNumber" aria-live="polite"></span>
-      <button id="sceneNext" aria-label="Next viewpoint">→</button>
-      <button id="zoomOut" disabled aria-label="Zoom out">−</button>
-      <button id="zoomIn" aria-label="Zoom in">+</button>
+      <div class="room-controls">
+        <button id="scenePrev" aria-label="Previous room">←</button>
+        <div class="room-picker">
+          <button id="room" aria-expanded="false" aria-controls="rooms"></button>
+          <div id="rooms" hidden>
+            <div class="room-heading">Viewpoints <span id="roomCount"></span></div>
+            <div id="roomList" role="group" aria-label="Choose a viewpoint"></div>
+          </div>
+        </div>
+        <button id="sceneNext" aria-label="Next room">→</button>
+      </div>
+      <div class="zoom-controls">
+        <button id="zoomOut" disabled aria-label="Zoom out">−</button>
+        <button id="zoomIn" aria-label="Zoom in">+</button>
+      </div>
     </div>
   </footer>
 </body>

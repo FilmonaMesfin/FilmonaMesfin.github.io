@@ -2,7 +2,7 @@ var APP_DATA = {
   "scenes": [
     {
       "id": "0-managerial",
-      "name": "Managerial",
+      "name": "Manager’s Desk",
       "levels": [
         {
           "tileSize": 256,
@@ -33,7 +33,7 @@ var APP_DATA = {
     },
     {
       "id": "1-guest",
-      "name": "Guest",
+      "name": "Guest Seating",
       "levels": [
         {
           "tileSize": 256,
@@ -64,7 +64,7 @@ var APP_DATA = {
     },
     {
       "id": "2-sofa",
-      "name": "Sofa",
+      "name": "Lounge",
       "levels": [
         {
           "tileSize": 256,

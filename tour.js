@@ -7,7 +7,62 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let rotating = !reducedMotion.matches;
 let zoomed = false;
 let current = 0;
-const sceneNumber = document.querySelector('#sceneNumber');
+const room = document.querySelector('#room');
+const previousRoom = document.querySelector('#scenePrev');
+const nextRoom = document.querySelector('#sceneNext');
+const picker = document.querySelector('.room-picker');
+const panel = document.querySelector('#rooms');
+const list = document.querySelector('#roomList');
+const roomCount = document.querySelector('#roomCount');
+const choices = APP_DATA.scenes.map((scene, index) => {
+  const choice = document.createElement('button');
+  const preview = new Image();
+  preview.alt = '';
+  preview.loading = 'lazy';
+  preview.src = `tiles/${scene.id}/preview.jpg`;
+  choice.append(preview, scene.name);
+  choice.onclick = () => {
+    if (index !== current) showScene(index);
+    closeRooms();
+  };
+  list.append(choice);
+  return choice;
+});
+
+function closeRooms(restoreFocus = true) {
+  panel.hidden = true;
+  room.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) room.focus({ preventScroll: true });
+}
+
+function openRooms() {
+  panel.hidden = false;
+  room.setAttribute('aria-expanded', 'true');
+  choices[current].focus({ preventScroll: true });
+  choices[current].scrollIntoView({ block: 'nearest' });
+}
+
+room.onclick = () => panel.hidden ? openRooms() : closeRooms();
+document.addEventListener('pointerdown', event => {
+  if (!panel.hidden && !picker.contains(event.target)) closeRooms(false);
+});
+picker.addEventListener('focusout', event => {
+  if (!panel.hidden && event.relatedTarget && !picker.contains(event.relatedTarget)) closeRooms(false);
+});
+picker.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !panel.hidden) {
+    event.stopPropagation();
+    closeRooms();
+    return;
+  }
+  const index = choices.indexOf(event.target);
+  const destinations = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: choices.length - 1 };
+  if (!Object.hasOwn(destinations, event.key)) return;
+  event.preventDefault();
+  event.stopPropagation();
+  if (panel.hidden) openRooms();
+  else choices[destinations[event.key]]?.focus();
+});
 const maxHalfSpan = Math.tan(Math.PI / 3);
 
 // Use two absolute fields of view, independent of screen pixel density.
@@ -62,24 +117,28 @@ function setZoom(enabled) {
 }
 
 function showScene(index) {
-  current = (index + scenes.length) % scenes.length;
+  if (index < 0 || index >= scenes.length) return;
+  current = index;
   setZoom(false);
   scenes[current].switchTo({ transitionDuration: reducedMotion.matches ? 0 : 350 });
   updateRotation();
-  sceneNumber.textContent =
-    [current + 1, scenes.length].map(n => String(n).padStart(2, '0')).join(' / ');
+  room.textContent = APP_DATA.scenes[current].name;
+  roomCount.textContent = (current + 1) + ' / ' + scenes.length;
+  choices.forEach((choice, i) => choice.setAttribute('aria-current', String(i === current)));
+  previousRoom.disabled = current === 0;
+  nextRoom.disabled = current === scenes.length - 1;
 }
 
 rotation.onclick = () => {
   rotating = !rotating;
   updateRotation();
 };
-document.querySelector('#scenePrev').onclick = () => showScene(current - 1);
-document.querySelector('#sceneNext').onclick = () => showScene(current + 1);
+previousRoom.onclick = () => showScene(current - 1);
+nextRoom.onclick = () => showScene(current + 1);
 zoomIn.onclick = () => setZoom(true);
 zoomOut.onclick = () => setZoom(false);
 document.addEventListener('keydown', event => {
-  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  if (!panel.hidden || event.ctrlKey || event.metaKey || event.altKey) return;
   const view = scenes[current].view();
   if (event.key === 'Escape') document.querySelector('#leave').click();
   if (event.key === '+' || event.key === '=') setZoom(true);

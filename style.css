@@ -155,7 +155,8 @@ body:has(dialog[open]) { overflow: hidden; }
   border-radius: 50%;
   font: 24px Arial, sans-serif;
 }
-.viewer button:hover { background: var(--paper); color: #111; }
+.viewer button[aria-disabled="true"] { opacity: .35; cursor: default; }
+.viewer button:not([aria-disabled="true"]):hover { background: var(--paper); color: #111; }
 
 @media (prefers-reduced-motion: no-preference) {
   .cards span::before { transform-origin: left; transition: transform .35s; }

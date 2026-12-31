@@ -4,10 +4,15 @@ const viewer = document.querySelector('.viewer');
 const photo = viewer.querySelector('img');
 const position = viewer.querySelector('.position');
 const caption = viewer.querySelector('.caption');
+const previous = viewer.querySelector('.prev');
+const next = viewer.querySelector('.forward');
 let current = 0;
 
 function show(index) {
-  current = (index + gallery.length) % gallery.length;
+  if (index < 0 || index >= gallery.length) return;
+  current = index;
+  previous.setAttribute('aria-disabled', String(current === 0));
+  next.setAttribute('aria-disabled', String(current === gallery.length - 1));
   const source = gallery[current].querySelector('img');
   photo.src = source.src;
   photo.alt = source.alt;
@@ -37,8 +42,8 @@ grid.addEventListener('click', event => {
   viewer.showModal();
 });
 viewer.querySelector('.close').onclick = () => viewer.close();
-viewer.querySelector('.prev').onclick = () => show(current - 1);
-viewer.querySelector('.forward').onclick = () => show(current + 1);
+previous.onclick = () => show(current - 1);
+next.onclick = () => show(current + 1);
 viewer.addEventListener('click', event => {
   if (event.target === viewer) viewer.close();
 });
