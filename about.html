@@ -11,7 +11,16 @@
   <style>
     main.portfolio { margin-block: auto; }
     body > footer { margin-top: 0; }
-    .split.profile { grid-template-columns: 1.15fr 1fr; gap: 5%; padding-block: 18px; }
+    body { isolation: isolate; }
+    .fm-watermark {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      overflow: hidden; opacity: .34;
+    }
+    .fm-watermark img {
+      position: absolute; top: 0; right: 0; width: 71%; height: 100%;
+      object-fit: contain; transform: translateX(10%);
+    }
+    .split.profile { grid-template-columns: 59%; gap: 0; padding-block: 18px; }
     .profile > div { max-width: 740px; }
     .profile .label { display: flex; align-items: center; gap: 10px; font-size: 11px; margin: 0 0 12px; }
     .profile .label::before { content: ""; width: 32px; height: 2px; background: var(--gold); }
@@ -26,27 +35,48 @@
     .profile-panels { display: grid; font-size: clamp(12px,1vw,15px); line-height: 1.55; }
     .profile-panels section { grid-area: 1/1; padding: 14px 0; }
     .profile-panels [aria-hidden="true"] { visibility: hidden; }
-    .profile-panels div { display: grid; grid-template-columns: max(30%,96px) 1fr; }
-    .profile-panels div + div { margin-top: 7px; }
+    #education { --spacing: clamp(14px, 2vw, 24px); display: flex; align-items: center; gap: var(--spacing); color: #555; }
+    #education time { display: grid; gap: 3px; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; }
+    #education strong { font-size: clamp(28px, 3.6vw, 38px); font-weight: 600; line-height: 1; letter-spacing: -.05em; color: #333; }
+    #education div { padding: 3px 0 3px var(--spacing); border-left: 2px solid var(--gold); font-size: 13px; }
+    #education h3 { margin-bottom: 4px; font-size: clamp(15px, 1.85vw, 19px); font-weight: 600; line-height: 1.3; letter-spacing: -.025em; color: #292929; }
     .profile-panels small { font-size: .92em; color: #666; }
+    .career { list-style: none; color: #555; }
+    .career li { display: grid; grid-template-columns: 8.6em 1fr; }
+    .career small { padding-top: 2px; }
+    .career span { position: relative; padding-left: 1.5em; }
+    .career strong { display: block; color: #292929; font-size: 1.15em; font-weight: 600; line-height: 1.5; }
+    .career li:not(:last-child) span { padding-bottom: clamp(8px, 1.5vh, 16px); }
+    .career li:not(:last-child) span::before {
+      content: ""; position: absolute; left: 0; top: .85em; height: 100%; width: 1px; background: #c7bba9;
+    }
+    .career span::after {
+      content: ""; position: absolute; left: -4px; top: calc(.85em - 4px);
+      box-sizing: border-box; width: 9px; height: 9px; border: 1.5px solid #b59563;
+      border-radius: 50%; background: var(--paper);
+    }
+    .career li:first-child span::after { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 0 4px #e6a84f32; }
+    @media (max-width: 420px) {
+      .career li { grid-template-columns: 92px 1fr; }
+      .career span { padding-left: 13px; }
+    }
     #tools { container-type: inline-size; }
-    .tool-groups { display: grid; grid-template-columns: 24% 48% 28%; }
-    .tool-groups > li + li { border-left: 1px solid var(--line); padding-left: 2.5cqi; }
+    .tool-groups { display: grid; grid-template-columns: 21% 55% 24%; text-align: left; }
+    .tool-groups > li + li { border-left: 1px solid var(--gold); padding-left: 2.5cqi; }
     .tool-groups, .tool-groups ul { list-style: none; }
     .tool-groups h3 { font-size: 12px; font-weight: 600; margin-bottom: 11px; }
     .tool-groups ul { display: grid; gap: 8px; }
     .tool-groups ul li { display: flex; align-items: center; gap: 8px; font-size: 11px; }
     .tool-groups img { display: block; width: 22px; height: 22px; object-fit: contain; margin: 0; border-radius: 0; }
-    .tool-groups .modeling { padding-right: 2.5cqi; text-align: center; }
-    .modeling ul { grid-template-columns: repeat(3, 1fr); gap: 12px 0; }
-    .tool-groups .modeling li { flex-direction: column; gap: 4px; }
+    .modeling ul { grid-template-columns: repeat(3, max-content); column-gap: clamp(10px, 2cqi, 20px); }
+    .modeling li { white-space: nowrap; }
     @media (prefers-reduced-motion: no-preference) {
       .tool-groups ul li { transition: transform .2s; }
       .tool-groups ul li:hover { transform: translateY(-2px); }
     }
-    @container (max-width: 455px) {
+    @container (max-width: 530px) {
       .tool-groups { grid-template-columns: 1fr; gap: 12px; }
-      .tool-groups > li + li { border: 0; border-top: 1px solid var(--line); padding: 10px 0 0; text-align: left; }
+      .tool-groups > li + li { border: 0; border-top: 1px solid var(--gold); padding: 10px 0 0; }
       .tool-groups > li:not(.modeling) ul { display: flex; flex-wrap: wrap; gap: 8px 14px; }
     }
     .profile .actions { margin-top: 8px; gap: 12px; }
@@ -60,8 +90,8 @@
       .profile-panels section { padding-block: 9px; }
     }
     @media (max-width:700px) {
-      .split.profile { grid-template-columns: 1fr; gap: 24px; }
-      .profile img { display: block; max-width: 360px; margin: auto; }
+      .split.profile { grid-template-columns: 1fr; gap: 0; }
+      .fm-watermark img { width: 116%; transform: translateX(12%); }
       .profile .button { padding-inline: 12px; font-size: 12px; }
     }
   </style>
@@ -70,6 +100,9 @@
   </script>
 </head>
 <body>
+<div class="fm-watermark" aria-hidden="true">
+  <img src="media/Logo-Big.webp" srcset="media/Logo-Big-small.webp 720w, media/Logo-Big.webp 1286w" sizes="(max-width: 700px) 116vw, 71vw" width="1286" height="1024" alt="">
+</div>
 <header>
   <a href="index.html" aria-label="Filmona Mesfin home"><img src="Image/Logo.png" alt="" width="40" height="40"></a>
   <nav>
@@ -92,9 +125,11 @@
   </div>
   <div class="profile-panels">
   <section role="tabpanel" id="experience" aria-labelledby="experience-tab" tabindex="0">
-    <div><small>2025 – Present</small><span>Technostyle Business Group<br>Senior Designer</span></div>
-    <div><small>2021 – 2024</small><span>Parametric Interior<br>Interior Designer</span></div>
-    <div><small>2020 – 2021</small><span>Majestic Interior<br>Interior Designer</span></div>
+    <ol class="career">
+      <li><small>2025 – Present</small><span><strong>Senior Designer</strong>Technostyle Business Group</span></li>
+      <li><small>2021 – 2024</small><span><strong>Interior Designer</strong>Parametric Interior</span></li>
+      <li><small>2020 – 2021</small><span><strong>Interior Designer</strong>Majestic Interior</span></li>
+    </ol>
   </section>
   <section role="tabpanel" id="tools" aria-labelledby="tools-tab" aria-hidden="true" tabindex="-1">
     <ul class="tool-groups">
@@ -126,12 +161,12 @@
     </ul>
   </section>
   <section role="tabpanel" id="education" aria-labelledby="education-tab" aria-hidden="true" tabindex="-1">
-    <div><small>2020</small><span>BSc in Architecture<br>Addis Ababa University</span></div>
+    <time datetime="2020-02">February<strong>2020</strong></time>
+    <div><h3>BSc in Architecture</h3>Addis Ababa University</div>
   </section>
   </div>
   <div class="actions"><a class="button" href="Image/Filmona_3DVisualization_Resume.pdf" download>Download CV<span aria-hidden="true">↓</span></a>
     <a href="cv.html" class="button" target="_blank" rel="noopener" aria-label="View CV in a new tab">View CV<span aria-hidden="true">↗</span></a></div></div>
-  <img src="media/Logo-Big.webp" srcset="media/Logo-Big-small.webp 720w, media/Logo-Big.webp 1286w" sizes="(max-width: 700px) 95vw, 50vw" width="1286" height="1024" alt="">
 </section>
 </main>
 <footer>
