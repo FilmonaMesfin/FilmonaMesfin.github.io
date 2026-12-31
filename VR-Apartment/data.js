@@ -1,8 +1,8 @@
 var APP_DATA = {
   "scenes": [
     {
-      "id": "0-view-1",
-      "name": "View 1",
+      "id": "0-scene07_360_8k",
+      "name": "Scene07_360_8K",
       "levels": [
         {
           "tileSize": 256,
@@ -32,8 +32,8 @@ var APP_DATA = {
       "infoHotspots": []
     },
     {
-      "id": "1-view-2",
-      "name": "View 2",
+      "id": "1-scene08_360_8k",
+      "name": "Scene08_360_8K",
       "levels": [
         {
           "tileSize": 256,
@@ -63,8 +63,8 @@ var APP_DATA = {
       "infoHotspots": []
     },
     {
-      "id": "2-view-3",
-      "name": "View 3",
+      "id": "2-scene09_360_8k",
+      "name": "Scene09_360_8K",
       "levels": [
         {
           "tileSize": 256,
@@ -94,8 +94,8 @@ var APP_DATA = {
       "infoHotspots": []
     },
     {
-      "id": "3-view-4",
-      "name": "View 4",
+      "id": "3-scene10_360_8k",
+      "name": "Scene10_360_8K",
       "levels": [
         {
           "tileSize": 256,
