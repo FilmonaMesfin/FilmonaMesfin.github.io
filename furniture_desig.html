@@ -6,41 +6,40 @@
   <title>Product Design &amp; Visualization | Filmona Mesfin</title>
   <meta name="description" content="Studio views isolate the shape and finish of each piece. Room scenes show how upholstery, wood and metal respond to the light around them.">
   <link rel="icon" href="Image/Logo.png">
-  <link rel="preload" href="fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/poppins-400.woff2" as="font" crossorigin>
+  <link rel="preload" href="fonts/poppins-600.woff2" as="font" crossorigin>
   <link rel="stylesheet" href="style.css">
   <style>
-    .products { width: min(92%, 1760px); }
-    .products .intro { padding: 10px 0 16px; }
-    .products .intro .label { font-size: 11px; letter-spacing: 1.6px; }
-    .products .intro h1 { font: 600 clamp(27px, 4vw, 46px)/1.14 Poppins, sans-serif; letter-spacing: -.055em; }
-    .products .intro h1::after { content: "."; color: var(--gold); }
-    .products .gallery, .products .films { gap: 12px; margin-bottom: 28px; }
-    .gallery .wide { aspect-ratio: 2.45; }
-    .gallery .tile-title {
-      position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between;
-      padding: 60px 5% 4%; background: linear-gradient(transparent, #000c); color: white;
-      font: 400 clamp(15px, 1.9vw, 21px)/1.5 Poppins, sans-serif; letter-spacing: -.03em;
-    }
-    .gallery .wide .tile-title { font-size: clamp(19px, 2.6vw, 28px); padding: 74px 3% 3%; }
-    .tile-title::before { content: ""; position: absolute; top: 49px; width: 36px; height: 2px; background: var(--gold); transform-origin: left; }
-    .wide .tile-title::before { top: 61px; }
-    .tile-title svg { width: 20px; height: 20px; fill: none; stroke: var(--gold); stroke-width: 1.8; }
-    .gallery button:is(:hover, :focus-visible) .tile-title::before { transform: scaleX(1.89); }
-    .products h2 { display: flex; align-items: center; gap: 16px; font-size: 23px; font-weight: 600; letter-spacing: -.04em; }
-    .products h2::after { content: ""; height: 1px; background: var(--line); flex: 1; }
-    .films figcaption { margin-top: 8px; font-size: 13px; }
-    .films figcaption::before { content: "▶"; color: var(--gold); margin-right: 10px; }
-    @media (max-width: 700px) {
-      .gallery .wide { aspect-ratio: 16/9; max-height: none; }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      .tile-title::before, .gallery img { transition: transform .35s; }
-      .gallery button:is(:hover, :focus-visible) img { transform: scale(1.045); }
-    }
+.products { width:min(92%, 1760px)}
+.products .intro { padding:10px 0 16px}
+.products .intro .label { font-size:11px;letter-spacing:1.6px}
+.products .intro h1 { font:600 clamp(27px, 4vw, 46px)/1.14 Poppins, sans-serif;letter-spacing:-.055em}
+.products .intro h1::after { content: ".";color:var(--gold)}
+.products .gallery, .products .films { gap:12px;margin-bottom:28px}
+.gallery .wide { aspect-ratio:2.45}
+.gallery .tile-title {
+  position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;
+  padding:60px 5% 4%;background:linear-gradient(transparent, #000c);color:white;
+  font:400 clamp(15px, 1.9vw, 21px)/1.5 Poppins, sans-serif;letter-spacing:-.03em;
+}
+.gallery .wide .tile-title { font-size:clamp(19px, 2.6vw, 28px);padding:74px 3% 3%}
+.tile-title::before { content: "";position:absolute;top:49px;width:36px;height:2px;background:var(--gold);transform-origin:left}
+.wide .tile-title::before { top:61px}
+.tile-title svg { width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:1.8}
+.gallery button:is(:hover, :focus-visible) .tile-title::before { transform:scaleX(1.89)}
+.products h2 { display:flex;align-items:center;gap:16px;font-size:23px;font-weight:600;letter-spacing:-.04em}
+.products h2::after { content: "";height:1px;background:var(--line);flex:1}
+.films figcaption { margin-top:8px;font-size:13px}
+.films figcaption::before { content: "▶";color:var(--gold);margin-right:10px}
+@media (max-width:700px) {
+  .gallery .wide { aspect-ratio:16/9;max-height:none}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .tile-title::before, .gallery img { transition:transform .35s}
+  .gallery button:is(:hover, :focus-visible) img { transform:scale(1.045)}
+}
   </style>
-  <script type="speculationrules">
-    {"prefetch":[{"where":{"selector_matches":"a[href$='.html']"},"eagerness":"moderate"}]}
-  </script>
+  <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href$='.html']"},"eagerness":"moderate"}]}</script>
   <script defer src="gallery.js"></script>
 </head>
 <body>

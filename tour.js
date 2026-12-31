@@ -87,18 +87,26 @@ function limitView(params) {
   return params;
 }
 
-const scenes = APP_DATA.scenes.map(data => {
+// Build each panorama on its first visit and keep its view for return visits.
+const levels = [
+  { tileSize: 256, size: 256, fallbackOnly: true },
+  { tileSize: 512, size: 512 },
+  { tileSize: 512, size: 1024 },
+  { tileSize: 512, size: 2048 }
+];
+const scenes = new Array(APP_DATA.scenes.length);
+function createScene(data) {
   const base = 'tiles/' + data.id;
   const source = Marzipano.ImageUrlSource.fromString(base + '/{z}/{f}/{y}/{x}.jpg', {
     cubeMapPreviewUrl: base + '/preview.jpg'
   });
   return engine.createScene({
     source,
-    geometry: new Marzipano.CubeGeometry(data.levels),
-    view: new Marzipano.RectilinearView(data.initialViewParameters, limitView),
+    geometry: new Marzipano.CubeGeometry(levels),
+    view: new Marzipano.RectilinearView({ yaw: 0, pitch: 0, fov: Math.PI / 2 }, limitView),
     pinFirstLevel: true
   });
-});
+}
 
 const turn = Marzipano.autorotate({
   yawSpeed: 0.035, yawAccel: 0.035, targetPitch: null, targetFov: null
@@ -111,7 +119,16 @@ function syncMovement() {
   engine.setIdleMovement(active ? 4500 : Infinity, active ? turn : null);
   if (active) engine.startMovement(turn);
 }
-document.addEventListener('visibilitychange', syncMovement);
+function syncVisibility() {
+  if (document.hidden) {
+    syncMovement();
+    engine.renderLoop().stop();
+  } else {
+    engine.renderLoop().start();
+    syncMovement();
+  }
+}
+document.addEventListener('visibilitychange', syncVisibility);
 
 function updateRotation() {
   syncMovement();
@@ -132,6 +149,7 @@ function setZoom(enabled) {
 function showScene(index) {
   if (index < 0 || index >= scenes.length) return;
   current = index;
+  scenes[current] ??= createScene(APP_DATA.scenes[current]);
   setZoom(false);
   scenes[current].switchTo({ transitionDuration: reducedMotion.matches ? 0 : 350 });
   updateRotation();
@@ -165,3 +183,4 @@ document.addEventListener('keydown', event => {
   if (event.key === 'ArrowDown') view.setPitch(view.pitch() + 0.1);
 });
 showScene(0);
+if (document.hidden) syncVisibility();

@@ -6,64 +6,63 @@
   <title>My Work | Filmona Mesfin</title>
   <meta name="description" content="Explore architectural design, interiors, furniture and interactive 360° tours by Filmona Mesfin.">
   <link rel="icon" href="Image/Logo.png">
-  <link rel="preload" href="fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/poppins-400.woff2" as="font" crossorigin>
+  <link rel="preload" href="fonts/poppins-600.woff2" as="font" crossorigin>
   <link rel="stylesheet" href="style.css">
   <style>
-    .work-heading, .layouts, .number { display: flex; align-items: center; }
-    .work-heading { gap: 18px; margin: 10px 0 20px; }
-    .work-heading h1 { font: 600 clamp(34px, 5.2vw, 56px)/1.1 Poppins, sans-serif; letter-spacing: -.06em; }
-    .work-heading h1 span { color: var(--gold); }
-    .rule { flex: 1; height: 1px; background: var(--line); }
-    .layouts { gap: 6px; }
-    .layouts button { width: 44px; height: 44px; border: 1px solid #ccc; border-radius: 50%; display: grid; place-items: center; }
-    .layouts button[aria-pressed="true"] { border: 2px solid var(--gold); background: #f7ead7; }
-    .layouts svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.6; fill: none; }
-    .work { display: flex; flex: 1; gap: 10px; min-height: 350px; }
-    .work a {
-      position: relative; overflow: hidden; isolation: isolate; flex: 1; min-width: 0; border-radius: 5px;
-      background: #242424; color: white; display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .work img, .work a::before { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; z-index: -2; }
-    .work a::before { content: ""; background: linear-gradient(180deg, #0008, transparent 24%, transparent 45%, #000b 92%, #000c); z-index: -1; }
-    .number { margin: 16px; gap: 10px; font-size: 12px; letter-spacing: 1.5px; }
-    .number::before { content: ""; background: var(--gold); width: 26px; height: 2px; }
-    .name { font-size: clamp(16px, 2.1vw, 23px); line-height: 1.28; letter-spacing: -.035em; margin: 0 min(1.35vw, 24px) 18px; text-wrap: balance; }
-    .name::after { content: "↗"; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--gold); width: 36px; height: 36px; font: 20px sans-serif; margin-top: 15px; }
-    .work a:is(:hover, :focus-visible) .name::after { background: var(--gold); color: #222; }
-    .work:not(.grid):not(:has(a:hover, a:focus-visible)) a:first-child,
-    .work:not(.grid) a:focus-visible { flex-grow: 1.55; }
-    @media (hover: hover) {
-      .work:not(.grid):not(:has(a:focus-visible)) a:hover { flex-grow: 1.55; }
-    }
-    .work.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr 1fr; }
-    .grid .name { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .grid .name::after { flex: none; margin: 0; }
-    @media (prefers-reduced-motion: no-preference) {
-      .work a { transition: flex-grow .5s ease; }
-      .work img { transition: transform .6s; }
-      .work a:is(:hover, :focus-visible) img { transform: scale(1.045); }
-    }
-    @media (max-width: 720px) {
-      .work-heading { gap: 10px; }
-      .layouts button:first-child svg { transform: rotate(90deg); }
-      .work { flex-direction: column; min-height: 520px; }
-      .work.grid { min-height: 420px; }
-      .number { margin: 10px 12px; }
-      .work .name { margin: 0 12px 12px; font-size: 17px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-      .work .name::after { flex: none; margin: 0; width: 30px; height: 30px; }
-      .grid .name { display: block; font-size: clamp(14px, 3.7vw, 18px); }
-      .grid .name::after { margin-top: 10px; }
-    }
-    @media (max-width: 720px) and (max-height: 744px) {
-      .work-heading { margin: 4px 0 10px; }
-      .work, .work.grid { min-height: 400px; gap: 8px; }
-      .number { margin: 6px 12px; }
-      .work .name { margin-bottom: 8px; }
-    }
+.work-heading, .layouts, .number { display:flex;align-items:center}
+.work-heading { gap:18px;margin:10px 0 20px}
+.work-heading h1 { font:600 clamp(34px, 5.2vw, 56px)/1.1 Poppins, sans-serif;letter-spacing:-.06em}
+.work-heading h1 span { color:var(--gold)}
+.rule { flex:1;height:1px;background:var(--line)}
+.layouts { gap:6px}
+.layouts button { width:44px;height:44px;border:1px solid #ccc;border-radius:50%;display:grid;place-items:center}
+.layouts button[aria-pressed="true"] { border:2px solid var(--gold);background:#f7ead7}
+.layouts svg { width:18px;height:18px;stroke:currentColor;stroke-width:1.6;fill:none}
+.work { display:flex;flex:1;gap:10px;min-height:350px}
+.work a {
+  position:relative;overflow:hidden;isolation:isolate;flex:1;min-width:0;border-radius:5px;
+  background:#242424;color:white;display:flex;flex-direction:column;justify-content:space-between;
+}
+.work img, .work a::before { width:100%;height:100%;position:absolute;inset:0;object-fit:cover;z-index:-2}
+.work a::before { content: "";background:linear-gradient(180deg, #0008, transparent 24%, transparent 45%, #000b 92%, #000c);z-index:-1}
+.number { margin:16px;gap:10px;font-size:12px;letter-spacing:1.5px}
+.number::before { content: "";background:var(--gold);width:26px;height:2px}
+.name { font-size:clamp(16px, 2.1vw, 23px);line-height:1.28;letter-spacing:-.035em;margin:0 min(1.35vw, 24px) 18px;text-wrap:balance}
+.name::after { content: "↗";display:grid;place-items:center;border-radius:50%;border:1px solid var(--gold);width:36px;height:36px;font:20px sans-serif;margin-top:15px}
+.work a:is(:hover, :focus-visible) .name::after { background:var(--gold);color:#222}
+.work:not(.grid):not(:has(a:hover, a:focus-visible)) a:first-child,
+.work:not(.grid) a:focus-visible { flex-grow:1.55}
+@media (hover:hover) {
+  .work:not(.grid):not(:has(a:focus-visible)) a:hover { flex-grow:1.55}
+}
+.work.grid { display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));grid-template-rows:1fr 1fr}
+.grid .name { display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grid .name::after { flex:none;margin:0}
+@media (prefers-reduced-motion:no-preference) {
+  .work a { transition:flex-grow .5s ease}
+  .work img { transition:transform .6s}
+  .work a:is(:hover, :focus-visible) img { transform:scale(1.045)}
+}
+@media (max-width:720px) {
+  .work-heading { gap:10px}
+  .layouts button:first-child svg { transform:rotate(90deg)}
+  .work { flex-direction:column;min-height:520px}
+  .work.grid { min-height:420px}
+  .number { margin:10px 12px}
+  .work .name { margin:0 12px 12px;font-size:17px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .work .name::after { flex:none;margin:0;width:30px;height:30px}
+  .grid .name { display:block;font-size:clamp(14px, 3.7vw, 18px)}
+  .grid .name::after { margin-top:10px}
+}
+@media (max-width:720px) and (max-height:744px) {
+  .work-heading { margin:4px 0 10px}
+  .work, .work.grid { min-height:400px;gap:8px}
+  .number { margin:6px 12px}
+  .work .name { margin-bottom:8px}
+}
   </style>
-  <script type="speculationrules">
-    {"prefetch":[{"where":{"selector_matches":"a[href$='.html']"},"eagerness":"moderate"}]}
-  </script>
+  <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href$='.html']"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <header>
