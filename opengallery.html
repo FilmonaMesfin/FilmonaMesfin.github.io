@@ -8,6 +8,7 @@
   <link rel="icon" href="Image/Logo.png">
   <link rel="preload" href="fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="project.css">
   <script type="speculationrules">
     {"prefetch":[{"where":{"selector_matches":"a[href$='.html']"},"eagerness":"moderate"}]}
   </script>
@@ -23,24 +24,52 @@
     <a href="contacts.html">Contact</a>
   </nav>
 </header>
-<main class="portfolio">
-<section class="intro">
+<main class="portfolio project">
   <a class="label" href="architectural_design.html">← Architectural Design</a>
-  <h1>Pavilion</h1>
-  <p>How can a gallery leave the ground open to pedestrians? The exhibition space sits above a shaded walkway. The drawings trace the folds in the roof and the angled supports below.</p>
-</section>
-<div class="gallery">
-  <button class="wide" type="button"><img src="media/Gallery_1.webp" srcset="media/Gallery_1-small.webp 720w, media/Gallery_1.webp 1920w" sizes="(max-width: 700px) 95vw, 90vw" width="1920" height="619" alt="Long glazed gallery raised over a pedestrian walkway"></button>
-  <button class="wide" type="button"><img src="media/Gallery.webp" srcset="media/Gallery-small.webp 720w, media/Gallery.webp 1337w" sizes="(max-width: 700px) 95vw, 95vw" width="1337" height="1314" alt="Diagrams showing how the pavilion takes shape"></button>
-  <button type="button"><img src="media/Gallery_7.webp" srcset="media/Gallery_7-small.webp 720w, media/Gallery_7.webp 1337w" sizes="(max-width: 700px) 95vw, 45vw" width="1337" height="1314" alt="Pavilion floor plan with circulation routes" loading="lazy"></button>
-  <button type="button"><img src="media/Gallery_8.webp" srcset="media/Gallery_8-small.webp 720w, media/Gallery_8.webp 1337w" sizes="(max-width: 700px) 95vw, 45vw" width="1337" height="1314" alt="Plan drawing of the curved exhibition wing" loading="lazy"></button>
-  <button type="button"><img src="media/Gallery_4.webp" srcset="media/Gallery_4-small.webp 720w, media/Gallery_4.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Exploded view of the roof and gallery structure" loading="lazy"></button>
-  <button type="button"><img src="media/Gallery_5.webp" srcset="media/Gallery_5-small.webp 720w, media/Gallery_5.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Folding structure with diagonal supports highlighted" loading="lazy"></button>
-  <button type="button"><img src="media/Gallery_6.webp" srcset="media/Gallery_6-small.webp 720w, media/Gallery_6.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Shaded passage between sloping columns" loading="lazy"></button>
-  <button type="button"><img src="media/Gallery_2.webp" width="773" height="990" alt="Glazed end of the elevated gallery" loading="lazy"></button>
-</div>
-
-<div class="next"><a class="text-link" href="highrise.html">High-Rise →</a></div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+  </svg>
+  <div class="gallery">
+    <h1>
+      <button type="button" class="wide">
+        <img src="media/Gallery_1.webp" srcset="media/Gallery_1-small.webp 720w, media/Gallery_1.webp 1920w" sizes="(max-width: 700px) 95vw, 90vw" width="1920" height="619" alt="Long glazed gallery raised over a pedestrian walkway">
+        <span class="cover-title"><span><small>Architectural Design</small>Pavilion<span aria-hidden="true">.</span></span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+      </button>
+    </h1>
+    <section class="story">
+      <h2>Project overview</h2>
+      <p>How can a gallery leave the ground open to pedestrians? The exhibition space sits above a shaded walkway. The drawings trace the folds in the roof and the angled supports below.</p>
+    </section>
+    <button type="button" class="wide drawing">
+      <img src="media/Gallery.webp" srcset="media/Gallery-small.webp 720w, media/Gallery.webp 1337w" sizes="(max-width: 700px) 95vw, 95vw" width="1337" height="1314" alt="Diagrams showing how the pavilion takes shape">
+      <span class="render-title">Design development<svg aria-hidden="true"><use href="#expand"/></svg></span>
+    </button>
+    <button type="button" class="drawing">
+      <img src="media/Gallery_7.webp" srcset="media/Gallery_7-small.webp 720w, media/Gallery_7.webp 1337w" sizes="(max-width: 700px) 95vw, 45vw" width="1337" height="1314" alt="Pavilion floor plan with circulation routes" loading="lazy">
+      <span class="render-title">Circulation plan<svg aria-hidden="true"><use href="#expand"/></svg></span>
+    </button>
+    <button type="button" class="drawing">
+      <img src="media/Gallery_8.webp" srcset="media/Gallery_8-small.webp 720w, media/Gallery_8.webp 1337w" sizes="(max-width: 700px) 95vw, 45vw" width="1337" height="1314" alt="Plan drawing of the curved exhibition wing" loading="lazy">
+      <span class="render-title">Exhibition wing<svg aria-hidden="true"><use href="#expand"/></svg></span>
+    </button>
+    <button type="button" class="drawing">
+      <img src="media/Gallery_4.webp" srcset="media/Gallery_4-small.webp 720w, media/Gallery_4.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Exploded view of the roof and gallery structure" loading="lazy">
+      <span class="render-title">Exploded view<svg aria-hidden="true"><use href="#expand"/></svg></span>
+    </button>
+    <button type="button" class="drawing">
+      <img src="media/Gallery_5.webp" srcset="media/Gallery_5-small.webp 720w, media/Gallery_5.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Folding structure with diagonal supports highlighted" loading="lazy">
+      <span class="render-title">Structural system<svg aria-hidden="true"><use href="#expand"/></svg></span>
+    </button>
+    <button type="button">
+      <img src="media/Gallery_6.webp" srcset="media/Gallery_6-small.webp 720w, media/Gallery_6.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Shaded passage between sloping columns" loading="lazy">
+      <span class="render-title">Shaded passage<svg aria-hidden="true"><use href="#expand"/></svg></span>
+    </button>
+    <button type="button">
+      <img src="media/Gallery_2.webp" width="773" height="990" alt="Glazed end of the elevated gallery" loading="lazy">
+      <span class="render-title">Glazed façade<svg aria-hidden="true"><use href="#expand"/></svg></span>
+    </button>
+  </div>
+  <div class="next"><span>Next project</span><a class="text-link" href="highrise.html">High-Rise →</a></div>
 <dialog class="viewer" aria-label="Project images">
   <div>
     <span class="position"></span>

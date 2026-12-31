@@ -1,0 +1,56 @@
+.project { width: min(92%, 1760px); color: #303030; }
+.project .label { margin: 8px 0 14px; font-size: 11px; letter-spacing: 1.6px; }
+.project .gallery { gap: 12px; margin-bottom: 26px; }
+.project .gallery button { display: block; text-align: left; color: white; }
+.project h1, .story { grid-column: 1/-1; }
+.project h1 .wide { aspect-ratio: 2.22; }
+.cover-title, .render-title {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 60px 5% 4%;
+  background: linear-gradient(transparent, #000c);
+  font: 400 clamp(15px, 1.25vw, 20px)/1.5 Poppins, sans-serif;
+  letter-spacing: -.03em;
+}
+.cover-title {
+  align-items: flex-end;
+  padding: 130px 4% 4%;
+  font: 600 clamp(38px, 6.2vw, 68px)/1.08 Poppins, sans-serif;
+  letter-spacing: -.06em;
+}
+.cover-title small {
+  display: block;
+  margin-bottom: 10px;
+  font: 400 11px Poppins, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #ffda98;
+}
+.cover-title span span { color: var(--gold); }
+.project .gallery svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--gold); stroke-width: 1.8; }
+.project .cover-title svg { width: 45px; height: 45px; padding: 12px; border: 1px solid var(--gold); border-radius: 50%; stroke: white; }
+.story { display: grid; grid-template-columns: 30% 1fr; gap: 5%; align-items: start; padding: 20px 0; }
+.story h2 { display: flex; align-items: center; gap: 10px; font-size: clamp(18px, 1.5vw, 24px); font-weight: 600; }
+.story h2::after { content: ""; flex: 1; max-width: 38px; height: 2px; background: var(--gold); }
+.story p { margin: 0; max-width: 62ch; font-size: clamp(14px, 1.2vw, 17px); line-height: 1.8; color: #494949; }
+.render-title::before { content: ""; position: absolute; top: 49px; width: 36px; height: 2px; background: var(--gold); transform-origin: left; }
+.project .gallery .drawing img { object-fit: contain; }
+.project .gallery .drawing { background: #eee; }
+.project .gallery button:is(:hover, :focus-visible) .render-title::before { transform: scaleX(1.89); }
+.project .next { display: flex; align-items: center; justify-content: space-between; margin: 0; gap: 12px; font-size: 13px; }
+.project .next a { font-size: clamp(16px, 2vw, 22px); font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .project .gallery img, .render-title::before { transition: transform .35s; }
+  .project .gallery button:not(.drawing):is(:hover, :focus-visible) img { transform: scale(1.045); }
+}
+@media (max-width: 700px) {
+  .project h1 .wide { aspect-ratio: 1.38; }
+  .cover-title { font-size: clamp(27px, 8vw, 34px); padding: 80px 5% 6%; }
+  .project .cover-title svg { width: 38px; height: 38px; padding: 9px; }
+  .story { display: block; padding: 10px 0; }
+  .story p { margin-top: 8px; font-size: 13px; }
+}

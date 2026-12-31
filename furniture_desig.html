@@ -8,6 +8,36 @@
   <link rel="icon" href="Image/Logo.png">
   <link rel="preload" href="fonts/poppins-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .products { width: min(92%, 1760px); }
+    .products .intro { padding: 10px 0 16px; }
+    .products .intro .label { font-size: 11px; letter-spacing: 1.6px; }
+    .products .intro h1 { font: 600 clamp(27px, 4vw, 46px)/1.14 Poppins, sans-serif; letter-spacing: -.055em; }
+    .products .intro h1::after { content: "."; color: var(--gold); }
+    .products .gallery, .products .films { gap: 12px; margin-bottom: 28px; }
+    .gallery .wide { aspect-ratio: 2.45; }
+    .gallery .tile-title {
+      position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between;
+      padding: 60px 5% 4%; background: linear-gradient(transparent, #000c); color: white;
+      font: 400 clamp(15px, 1.9vw, 21px)/1.5 Poppins, sans-serif; letter-spacing: -.03em;
+    }
+    .gallery .wide .tile-title { font-size: clamp(19px, 2.6vw, 28px); padding: 74px 3% 3%; }
+    .tile-title::before { content: ""; position: absolute; top: 49px; width: 36px; height: 2px; background: var(--gold); transform-origin: left; }
+    .wide .tile-title::before { top: 61px; }
+    .tile-title svg { width: 20px; height: 20px; fill: none; stroke: var(--gold); stroke-width: 1.8; }
+    .gallery button:is(:hover, :focus-visible) .tile-title::before { transform: scaleX(1.89); }
+    .products h2 { display: flex; align-items: center; gap: 16px; font-size: 23px; font-weight: 600; letter-spacing: -.04em; }
+    .products h2::after { content: ""; height: 1px; background: var(--line); flex: 1; }
+    .films figcaption { margin-top: 8px; font-size: 13px; }
+    .films figcaption::before { content: "▶"; color: var(--gold); margin-right: 10px; }
+    @media (max-width: 700px) {
+      .gallery .wide { aspect-ratio: 16/9; max-height: none; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .tile-title::before, .gallery img { transition: transform .35s; }
+      .gallery button:is(:hover, :focus-visible) img { transform: scale(1.045); }
+    }
+  </style>
   <script type="speculationrules">
     {"prefetch":[{"where":{"selector_matches":"a[href$='.html']"},"eagerness":"moderate"}]}
   </script>
@@ -23,26 +53,71 @@
     <a href="contacts.html">Contact</a>
   </nav>
 </header>
-<main class="portfolio">
+<main class="portfolio products">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+</svg>
 <section class="intro">
   <a class="label" href="my_work.html">← My Work</a>
   <h1>Product Design &amp; Visualization</h1>
-  <p>Studio views isolate the shape and finish of each piece. Room scenes show how upholstery, wood and metal respond to the light around them.</p>
 </section>
 <div class="gallery">
-  <button class="wide" type="button"><img src="media/Eye-Glass.webp" srcset="media/Eye-Glass-small.webp 720w, media/Eye-Glass.webp 1920w" sizes="(max-width: 700px) 95vw, 90vw" width="1920" height="1080" alt="Dark glasses on a reflective surface"></button>
-  <button type="button"><img src="media/Dining.webp" srcset="media/Dining-small.webp 720w, media/Dining.webp 941w" sizes="(max-width: 700px) 95vw, 45vw" width="941" height="1672" alt="Timber dining table against a textured wall"></button>
-  <button type="button"><img src="media/Living-Room_1.webp" srcset="media/Living-Room_1-small.webp 720w, media/Living-Room_1.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1745" alt="Sofa against a green wall under warm lighting" loading="lazy"></button>
-  <button type="button"><img src="media/table.webp" srcset="media/table-small.webp 720w, media/table.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="3413" alt="Detail of a compact yellow cabinet" loading="lazy"></button>
-  <button type="button"><img src="media/Sofa.webp" srcset="media/Sofa-small.webp 720w, media/Sofa.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Tan leather sofa with patterned cushions" loading="lazy"></button>
-  <button type="button"><img src="media/Import_table.webp" srcset="media/Import_table-small.webp 720w, media/Import_table.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Curved desk with integrated storage" loading="lazy"></button>
-  <button type="button"><img src="media/dining_01.webp" srcset="media/dining_01-small.webp 720w, media/dining_01.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="2944" alt="Dining furniture presentation on a dark background" loading="lazy"></button>
-  <button type="button"><img src="media/Shelf.webp" srcset="media/Shelf-small.webp 720w, media/Shelf.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="3413" alt="Tall narrow display shelf" loading="lazy"></button>
-  <button type="button"><img src="media/Lamp_console.webp" srcset="media/Lamp_console-small.webp 720w, media/Lamp_console.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="2140" alt="Black lamp on a timber console" loading="lazy"></button>
-  <button type="button"><img src="media/Import_sofa.webp" srcset="media/Import_sofa-small.webp 720w, media/Import_sofa.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Cream sofa with loose cushions" loading="lazy"></button>
-  <button type="button"><img src="media/Chair_img.webp" srcset="media/Chair_img-small.webp 720w, media/Chair_img.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="2140" alt="Timber chair on a pink backdrop" loading="lazy"></button>
+  <button class="wide" type="button">
+    <img src="media/Eye-Glass.webp" srcset="media/Eye-Glass-small.webp 720w, media/Eye-Glass.webp 1920w" sizes="(max-width: 700px) 95vw, 90vw" width="1920" height="1080" alt="Dark glasses on a reflective surface">
+    <span class="tile-title">Eyewear<svg aria-hidden="true"><use href="#expand"/></svg></span>
+  </button>
+  <button type="button">
+    <img src="media/Dining.webp" srcset="media/Dining-small.webp 720w, media/Dining.webp 941w" sizes="(max-width: 700px) 95vw, 45vw" width="941" height="1672" alt="Timber dining table against a textured wall">
+    <span class="tile-title">Dining Table<svg aria-hidden="true"><use href="#expand"/></svg></span>
+  </button>
+  <button type="button">
+    <img src="media/Living-Room_1.webp" srcset="media/Living-Room_1-small.webp 720w, media/Living-Room_1.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1745" alt="Sofa against a green wall under warm lighting" loading="lazy">
+    <span class="tile-title">Living Room<svg aria-hidden="true"><use href="#expand"/></svg></span>
+  </button>
+  <button type="button">
+    <img src="media/table.webp" srcset="media/table-small.webp 720w, media/table.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="3413" alt="Detail of a compact yellow cabinet" loading="lazy">
+    <span class="tile-title">Yellow Cabinet<svg aria-hidden="true"><use href="#expand"/></svg></span>
+  </button>
+  <button type="button">
+    <img src="media/Sofa.webp" srcset="media/Sofa-small.webp 720w, media/Sofa.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Tan leather sofa with patterned cushions" loading="lazy">
+    <span class="tile-title">Leather Sofa<svg aria-hidden="true"><use href="#expand"/></svg></span>
+  </button>
+  <button type="button">
+    <img src="media/Import_table.webp" srcset="media/Import_table-small.webp 720w, media/Import_table.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Curved desk with integrated storage" loading="lazy">
+    <span class="tile-title">Curved Desk<svg aria-hidden="true"><use href="#expand"/></svg></span>
+  </button>
+  <button type="button">
+    <img src="media/dining_01.webp" srcset="media/dining_01-small.webp 720w, media/dining_01.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="2944" alt="Dining furniture presentation on a dark background" loading="lazy">
+    <span class="tile-title">Dining Set<svg aria-hidden="true"><use href="#expand"/></svg></span>
+  </button>
+  <button type="button">
+    <img src="media/Shelf.webp" srcset="media/Shelf-small.webp 720w, media/Shelf.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="3413" alt="Tall narrow display shelf" loading="lazy">
+    <span class="tile-title">Display Shelf<svg aria-hidden="true"><use href="#expand"/></svg></span>
+  </button>
+  <button type="button">
+    <img src="media/Lamp_console.webp" srcset="media/Lamp_console-small.webp 720w, media/Lamp_console.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="2140" alt="Black lamp on a timber console" loading="lazy">
+    <span class="tile-title">Lamp &amp; Console<svg aria-hidden="true"><use href="#expand"/></svg></span>
+  </button>
+  <button type="button">
+    <img src="media/Import_sofa.webp" srcset="media/Import_sofa-small.webp 720w, media/Import_sofa.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Cream sofa with loose cushions" loading="lazy">
+    <span class="tile-title">Cream Sofa<svg aria-hidden="true"><use href="#expand"/></svg></span>
+  </button>
+  <button type="button">
+    <img src="media/Chair_img.webp" srcset="media/Chair_img-small.webp 720w, media/Chair_img.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="2140" alt="Timber chair on a pink backdrop" loading="lazy">
+    <span class="tile-title">Timber Chair<svg aria-hidden="true"><use href="#expand"/></svg></span>
+  </button>
 </div>
-<h2>In motion</h2><div class="films"><video controls playsinline preload="none" aria-label="Chair visualization" poster="media/Chair_img.webp" src="Image/Furniture/Chair_vid.mp4"></video><video controls playsinline preload="none" aria-label="Sofa visualization" poster="media/Sofa.webp" src="Image/Furniture/Sofa_Vid.mp4"></video></div>
+<h2>In motion</h2>
+<div class="films">
+  <figure>
+    <video controls playsinline preload="none" aria-label="Chair visualization" poster="media/Chair_img.webp" src="Image/Furniture/Chair_vid.mp4"></video>
+    <figcaption>Chair visualization</figcaption>
+  </figure>
+  <figure>
+    <video controls playsinline preload="none" aria-label="Sofa visualization" poster="media/Sofa.webp" src="Image/Furniture/Sofa_Vid.mp4"></video>
+    <figcaption>Sofa visualization</figcaption>
+  </figure>
+</div>
 <div class="next"><a class="text-link" href="sofa.html">Sofa →</a></div>
 <dialog class="viewer" aria-label="Project images">
   <div>
