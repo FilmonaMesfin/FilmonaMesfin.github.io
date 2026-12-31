@@ -39,12 +39,17 @@
   <button type="button"><img src="media/Apartment_bed_3.webp" srcset="media/Apartment_bed_3-small.webp 720w, media/Apartment_bed_3.webp 1080w" sizes="(max-width: 700px) 95vw, 45vw" width="1080" height="1920" alt="Bedroom with built-in storage and recessed lighting" loading="lazy"></button>
 </div>
 <div class="next"><a class="text-link" href="penthouse.html">Penthouse →</a></div>
-<dialog aria-label="Project images">
-  <button class="close" aria-label="Close">×</button>
-  <img alt="">
-  <div><button class="prev" aria-label="Previous image">←</button>
-  <span aria-live="polite"></span>
-  <button class="forward" aria-label="Next image">→</button></div>
+<dialog class="viewer" aria-label="Project images">
+  <div>
+    <span class="position"></span>
+    <button class="close" aria-label="Close image">×</button>
+  </div>
+  <figure><img alt=""></figure>
+  <div>
+    <button class="prev" aria-label="Previous image">←</button>
+    <span class="caption" aria-live="polite"></span>
+    <button class="forward" aria-label="Next image">→</button>
+  </div>
 </dialog>
 <script src="gallery.js"></script>
 </main>

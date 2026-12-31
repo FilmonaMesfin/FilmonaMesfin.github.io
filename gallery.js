@@ -1,5 +1,5 @@
 const gallery = [...document.querySelectorAll('.gallery button')];
-const viewer = document.querySelector('dialog');
+const viewer = document.querySelector('.viewer');
 const photo = viewer.querySelector('img');
 let current = 0;
 
@@ -8,8 +8,24 @@ function show(index) {
   const source = gallery[current].querySelector('img');
   photo.src = source.src;
   photo.alt = source.alt;
-  viewer.querySelector('span').textContent = `${current + 1} / ${gallery.length} · ${source.alt}`;
+  viewer.querySelector('.position').textContent =
+    [current + 1, gallery.length].map(n => String(n).padStart(2, '0')).join(' / ');
+  viewer.querySelector('.caption').textContent = source.alt;
 }
+
+let start;
+photo.addEventListener('touchstart', event => {
+  start = event.touches.length === 1 ? event.touches[0] : null;
+});
+photo.addEventListener('touchend', event => {
+  if (!start) return;
+  const end = event.changedTouches[0];
+  const dx = end.clientX - start.clientX;
+  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(end.clientY - start.clientY)) {
+    show(current - Math.sign(dx));
+  }
+  start = null;
+});
 
 gallery.forEach((button, index) => {
   button.addEventListener('click', () => {

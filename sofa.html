@@ -32,12 +32,17 @@
 </div>
 <h2>In motion</h2><div class="films"><video controls playsinline preload="none" aria-label="Chair visualization" poster="media/Chair_img.webp" src="Image/Furniture/Chair_vid.mp4"></video><video controls playsinline preload="none" aria-label="Sofa visualization" poster="media/Sofa.webp" src="Image/Furniture/Sofa_Vid.mp4"></video></div>
 <div class="next"><a class="text-link" href="furniture_desig.html">Product Design &amp; Visualization →</a></div>
-<dialog aria-label="Project images">
-  <button class="close" aria-label="Close">×</button>
-  <img alt="">
-  <div><button class="prev" aria-label="Previous image">←</button>
-  <span aria-live="polite"></span>
-  <button class="forward" aria-label="Next image">→</button></div>
+<dialog class="viewer" aria-label="Project images">
+  <div>
+    <span class="position"></span>
+    <button class="close" aria-label="Close image">×</button>
+  </div>
+  <figure><img alt=""></figure>
+  <div>
+    <button class="prev" aria-label="Previous image">←</button>
+    <span class="caption" aria-live="polite"></span>
+    <button class="forward" aria-label="Next image">→</button>
+  </div>
 </dialog>
 <script src="gallery.js"></script>
 </main>
