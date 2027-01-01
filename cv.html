@@ -11,8 +11,12 @@ header { position:sticky;top:0;display:flex;align-items:center;justify-content:s
 a { color:inherit;text-decoration:none}
 a[download] { border:2px solid #e6a84f;border-radius:40px;padding:9px 16px}
 a[download]:hover { background:#e6a84f}
-img { display:block;width:min(100%, 940px);height:auto;margin:16px auto}
-@media print { header { display:none} img { margin:auto;width:100%;max-height:100vh;object-fit:contain} }
+body { display:flex;flex-direction:column;height:100vh;height:100dvh }
+main { flex:1;min-height:0 }
+object { display:block;width:100%;height:100%;border:0 }
+main p { text-align:center;margin:32px 12px }
+main a { text-decoration:underline }
+@media print { header { display:none} }
   </style>
 </head>
 <body>
@@ -20,7 +24,10 @@ img { display:block;width:min(100%, 940px);height:auto;margin:16px auto}
     <a href="about.html">Filmona Mesfin</a>
     <a href="Image/Filmona_3DVisualization_Resume.pdf" download>Download CV ↓</a>
   </header>
-  <!-- Regenerate this one-page preview when the source PDF changes. -->
-  <main><img src="media/cv-preview.webp" width="2167" height="3088" alt="Filmona Mesfin’s CV. Download the PDF above for the text version."></main>
+  <main>
+    <object data="Image/Filmona_3DVisualization_Resume.pdf" type="application/pdf" aria-label="Filmona Mesfin’s CV">
+      <p><a href="Image/Filmona_3DVisualization_Resume.pdf">Open CV in your PDF viewer ↗</a></p>
+    </object>
+  </main>
 </body>
 </html>
