@@ -25,6 +25,8 @@ const choices = APP_DATA.scenes.map((scene, index) => {
   const choice = document.createElement('button');
   const preview = new Image();
   preview.alt = '';
+  // Match the panorama loader's CORS mode so the same preview can be reused.
+  preview.crossOrigin = 'anonymous';
   preview.loading = 'lazy';
   preview.src = `tiles/${scene.id}/preview.jpg`;
   choice.append(preview, scene.name);
@@ -75,25 +77,17 @@ picker.addEventListener('keydown', event => {
   if (panel.hidden) openRooms();
   else choices[destinations[event.key]]?.focus();
 });
-const maxHalfSpan = Math.tan(Math.PI / 3);
 
 // Use two absolute fields of view, independent of screen pixel density.
 // Cap horizontal coverage on wide displays and keep the same center on zoom.
 function limitView(params) {
-  const aspect = params.width && params.height ? params.width / params.height : 1;
-  const halfSpan = Math.min(1, maxHalfSpan / aspect);
-  params.fov = 2 * Math.atan(halfSpan / (zoomed ? 1.5 : 1));
+  const normal = tourLoading.fov(params.width || 1, params.height || 1);
+  params.fov = zoomed ? 2 * Math.atan(Math.tan(normal / 2) / 1.5) : normal;
   params.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, params.pitch));
   return params;
 }
 
-// Build each panorama on its first visit and keep its view for return visits.
-const levels = [
-  { tileSize: 256, size: 256, fallbackOnly: true },
-  { tileSize: 512, size: 512 },
-  { tileSize: 512, size: 1024 },
-  { tileSize: 512, size: 2048 }
-];
+// Reuse the same scene and texture store when a prepared room opens.
 const scenes = new Array(APP_DATA.scenes.length);
 function createScene(data) {
   const base = 'tiles/' + data.id;
@@ -102,10 +96,99 @@ function createScene(data) {
   });
   return engine.createScene({
     source,
-    geometry: new Marzipano.CubeGeometry(levels),
+    geometry: new Marzipano.CubeGeometry(tourLoading.levels),
     view: new Marzipano.RectilinearView({ yaw: 0, pitch: 0, fov: Math.PI / 2 }, limitView),
     pinFirstLevel: true
   });
+}
+
+// Pinning uses Marzipano's existing download, decode and GPU upload pipeline.
+// Keep just one candidate room and a narrow strip ahead of the active view.
+const candidate = new Map();
+const ahead = new Map();
+let prepared = -1, roomTimer, intentTimer, directionTimer, lastView;
+function retain(group, layer, tiles = []) {
+  const wanted = new Set(tiles.map(t => [t.z, t.face, t.x, t.y].join('/')));
+  for (const [key, release] of group) {
+    if (!wanted.has(key)) {
+      release();
+      group.delete(key);
+    }
+  }
+  for (const tile of tiles) {
+    const key = [tile.z, tile.face, tile.x, tile.y].join('/');
+    if (group.has(key)) continue;
+    const store = layer.textureStore();
+    store.pin(tile);
+    group.set(key, () => store.unpin(tile));
+  }
+}
+function ready() {
+  const layer = scenes[current].layer();
+  const visible = layer.visibleTiles([]);
+  return visible.length && visible.every(tile => layer.textureStore().texture(tile));
+}
+function prepareRoom(index, explicit = false) {
+  if (!choices[index] || index === current || !tourLoading.allowed()) return;
+  if (!explicit && (!panel.hidden || !ready())) return;
+  choices[index].querySelector('img').loading = 'eager';
+  if (navigator.deviceMemory <= 2 || (!explicit && tourLoading.compact())) return;
+  if (prepared !== index) retain(candidate);
+  prepared = index;
+  const scene = scenes[index] ??= createScene(APP_DATA.scenes[index]);
+  const layer = scene.layer();
+  const { yaw, pitch } = scene.view().parameters();
+  const tiles = tourLoading.tiles(layer.geometry(), scenes[current].view().size(), { yaw, pitch });
+  tiles.sort((a, b) => Number(b.face === 'f') - Number(a.face === 'f'));
+  retain(candidate, layer, tiles.slice(0, tourLoading.compact() ? 6 : 24));
+}
+function onIntent(button, destination) {
+  const prepare = () => {
+    clearTimeout(roomTimer);
+    clearTimeout(intentTimer);
+    intentTimer = setTimeout(() => prepareRoom(destination(), true), 130);
+  };
+  button.addEventListener('pointerenter', prepare);
+  button.addEventListener('focus', prepare);
+  button.addEventListener('pointerleave', () => clearTimeout(intentTimer));
+  button.addEventListener('blur', () => clearTimeout(intentTimer));
+  button.addEventListener('pointerdown', () => prepareRoom(destination(), true));
+}
+onIntent(previousRoom, () => current - 1);
+onIntent(nextRoom, () => current + 1);
+choices.forEach((choice, index) => onIntent(choice, () => index));
+
+function predictDirection() {
+  directionTimer = null;
+  const view = scenes[current].view();
+  const now = view.parameters();
+  const previous = lastView;
+  lastView = now;
+  if (!previous || !tourLoading.allowed() || navigator.deviceMemory <= 2 || !ready()) return;
+  const delta = now.yaw - previous.yaw;
+  const dx = Math.atan2(Math.sin(delta), Math.cos(delta));
+  const dy = now.pitch - previous.pitch;
+  const distance = Math.hypot(dx, dy);
+  if (distance < 0.001) return;
+  const step = Math.min(0.24, Math.max(0.08, distance * 2));
+  const layer = scenes[current].layer();
+  const future = tourLoading.tiles(layer.geometry(), view.size(), {
+    yaw: now.yaw + step * dx / distance,
+    pitch: Math.min(Math.PI / 2, Math.max(-Math.PI / 2, now.pitch + step * dy / distance)),
+    fov: now.fov
+  });
+  const store = layer.textureStore();
+  retain(ahead, layer, future.filter(t => !store.query(t).visible).slice(0, tourLoading.compact() ? 2 : 4));
+}
+function moved() {
+  if (!directionTimer && tourLoading.allowed()) directionTimer = setTimeout(predictDirection, 160);
+}
+function resetPreparation() {
+  clearTimeout(roomTimer);
+  clearTimeout(intentTimer);
+  clearTimeout(directionTimer);
+  directionTimer = lastView = null;
+  retain(ahead);
 }
 
 const turn = Marzipano.autorotate({
@@ -121,6 +204,9 @@ function syncMovement() {
 }
 function syncVisibility() {
   if (document.hidden) {
+    resetPreparation();
+    retain(candidate);
+    prepared = -1;
     syncMovement();
     engine.renderLoop().stop();
   } else {
@@ -148,11 +234,23 @@ function setZoom(enabled) {
 
 function showScene(index) {
   if (index < 0 || index >= scenes.length) return;
+  const direction = index < current ? -1 : 1;
+  scenes[current]?.view().removeEventListener('change', moved);
+  resetPreparation();
+  // Hand pins off only after the incoming layer has rendered its first frames.
+  const incoming = new Map(candidate);
+  candidate.clear();
+  if (index === prepared) setTimeout(() => retain(incoming), 500);
+  else retain(incoming);
+  prepared = -1;
   current = index;
   scenes[current] ??= createScene(APP_DATA.scenes[current]);
   setZoom(false);
   scenes[current].switchTo({ transitionDuration: reducedMotion.matches ? 0 : 350 });
   updateRotation();
+  lastView = scenes[current].view().parameters();
+  scenes[current].view().addEventListener('change', moved);
+  roomTimer = setTimeout(() => prepareRoom(current + direction), 850);
   roomName.textContent = APP_DATA.scenes[current].name;
   roomNumber.textContent = String(current + 1).padStart(2, '0');
   choices.forEach((choice, i) => {

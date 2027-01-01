@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Filmona | Portfolio</title>
   <meta name="description" content="Two studio views compare the silhouettes of a leather sofa and a softly upholstered alternative.">
-  <link rel="icon" href="Image/Logo.png">
+  <link rel="icon" href="media/Logo-lossless.png">
   <link rel="preload" href="fonts/poppins-400.woff2" as="font" crossorigin>
   <link rel="preload" href="fonts/poppins-500.woff2" as="font" crossorigin>
   <link rel="preload" href="fonts/poppins-600.woff2" as="font" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href$='.html']"},"eagerness":"moderate"}]}</script>
-  <script defer src="gallery.js"></script>
+  <script defer src="gallery.js?v=full2"></script>
 </head>
 <body>
 <header>
-  <a href="index.html" aria-label="Filmona Mesfin home"><img src="Image/Logo.png" alt="" width="40" height="40"></a>
+  <a href="index.html" aria-label="Filmona Mesfin home"><img src="media/Logo-lossless.png" alt="" width="40" height="40"></a>
   <nav>
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
@@ -30,8 +30,8 @@
   <p>Two studio views compare the silhouettes of a leather sofa and a softly upholstered alternative.</p>
 </section>
 <div class="gallery">
-  <button type="button"><img src="media/Sofa.webp" srcset="media/Sofa-small.webp 720w, media/Sofa.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Tan sofa with raised legs"></button>
-  <button type="button"><img src="media/Import_sofa.webp" srcset="media/Import_sofa-small.webp 720w, media/Import_sofa.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Cream upholstered sofa with two cushions"></button>
+  <button type="button"><img data-full="media/Sofa-full.webp" fetchpriority="high" src="media/Sofa.webp" srcset="media/Sofa-small.webp 720w, media/Sofa.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Tan sofa with raised legs"></button>
+  <button type="button"><img data-full="media/Import_sofa-full.webp" src="media/Import_sofa.webp" srcset="media/Import_sofa-small.webp 720w, media/Import_sofa.webp 1920w" sizes="(max-width: 700px) 95vw, 45vw" width="1920" height="1080" alt="Cream upholstered sofa with two cushions"></button>
 </div>
 <h2>In motion</h2><div class="films"><video controls playsinline preload="none" aria-label="Chair visualization" poster="media/Chair_img.webp" src="Image/Furniture/Chair_vid.mp4"></video><video controls playsinline preload="none" aria-label="Sofa visualization" poster="media/Sofa.webp" src="Image/Furniture/Sofa_Vid.mp4"></video></div>
 <div class="next"><a class="text-link" href="furniture_desig.html">Product Design &amp; Visualization →</a></div>

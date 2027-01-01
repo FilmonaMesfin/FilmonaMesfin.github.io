@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Filmona | Portfolio</title>
   <meta name="description" content="Choose a space and drag to look around in 360°.">
-  <link rel="icon" href="Image/Logo.png">
+  <link rel="icon" href="media/Logo-lossless.png">
   <link rel="preload" href="fonts/poppins-400.woff2" as="font" crossorigin>
   <link rel="preload" href="fonts/poppins-500.woff2" as="font" crossorigin>
   <link rel="preload" href="fonts/poppins-600.woff2" as="font" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script defer src="tour-loading.js?v=1"></script>
   <script type="speculationrules">{"prefetch":[{"where":{"selector_matches":"a[href$='.html']"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <header>
-  <a href="index.html" aria-label="Filmona Mesfin home"><img src="Image/Logo.png" alt="" width="40" height="40"></a>
+  <a href="index.html" aria-label="Filmona Mesfin home"><img src="media/Logo-lossless.png" alt="" width="40" height="40"></a>
   <nav>
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
@@ -25,9 +26,9 @@
 <main class="portfolio overview mosaic">
 <section class="intro"><a class="label" href="my_work.html">← My Work</a><h1>Virtual Reality</h1></section>
 <div class="cards tours">
-  <a href="VR-Apartment/index.html"><div><img src="media/Apartment.webp" srcset="media/Apartment-small.webp 720w, media/Apartment.webp 1920w" sizes="(max-width: 700px) 95vw, 35vw" width="1920" height="1314" alt=""></div><span>Apartment</span></a>
-  <a href="VR-office/index.html"><div><img src="media/Office2_3.webp" srcset="media/Office2_3-small.webp 720w, media/Office2_3.webp 960w" sizes="(max-width: 700px) 95vw, 35vw" width="960" height="657" alt=""></div><span>Office</span></a>
-  <a href="VR-Studio/index.html"><div><img src="media/studio.webp" width="493" height="395" alt=""></div><span>Studio Apartment</span></a>
+  <a data-opening="0-scene07" href="VR-Apartment/index.html"><div><img fetchpriority="high" src="media/Apartment.webp" srcset="media/Apartment-small.webp 720w, media/Apartment-800.webp 800w, media/Apartment.webp 1920w" sizes="(max-width: 700px) 95vw, 35vw" width="1920" height="1314" alt=""></div><span>Apartment</span></a>
+  <a data-opening="0-managerial" href="VR-office/index.html"><div><img src="media/Office2_3.webp" srcset="media/Office2_3-small.webp 720w, media/Office2_3.webp 960w" sizes="(max-width: 700px) 95vw, 35vw" width="960" height="657" alt=""></div><span>Office</span></a>
+  <a data-opening="0-studio-view-a" href="VR-Studio/index.html"><div><img src="media/studio.webp" width="493" height="395" alt=""></div><span>Studio Apartment</span></a>
 </div>
 </main>
 <footer>

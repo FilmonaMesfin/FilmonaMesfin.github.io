@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Filmona | Portfolio</title>
   <meta name="description" content="Explore architectural design, interiors, furniture and interactive 360° tours by Filmona Mesfin.">
-  <link rel="icon" href="Image/Logo.png">
+  <link rel="icon" href="media/Logo-lossless.png">
   <link rel="preload" href="fonts/poppins-400.woff2" as="font" crossorigin>
   <link rel="preload" href="fonts/poppins-600.woff2" as="font" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -66,7 +66,7 @@
 </head>
 <body>
 <header>
-  <a href="index.html" aria-label="Filmona Mesfin home"><img src="Image/Logo.png" alt="" width="40" height="40"></a>
+  <a href="index.html" aria-label="Filmona Mesfin home"><img src="media/Logo-lossless.png" alt="" width="40" height="40"></a>
   <nav>
     <a href="index.html">Home</a>
     <a href="about.html">About</a>
@@ -89,7 +89,7 @@
 </div>
 <div class="work">
   <a href="virtual_reality.html">
-    <img src="media/Apartment.webp" width="1920" height="1314" alt="">
+    <img fetchpriority="high" src="media/Apartment.webp" srcset="media/Apartment-small.webp 720w, media/Apartment-800.webp 800w, media/Apartment.webp 1920w" sizes="(max-width:720px) 94vw, max(47vw, 100vh)" width="1920" height="1314" alt="">
     <span class="number" aria-hidden="true">01</span><span class="name">Virtual Reality</span>
   </a>
   <a href="furniture_desig.html">
